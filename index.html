@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Error notification -->
+    <div id="error-notification" class="error-notification hidden"></div>
+
+    <!-- Main Menu Scene -->
+    <div id="menu-scene" class="scene active">
+        <div class="menu-container">
+            <h1>TETRIS</h1>
+            <button id="start-game-btn" class="menu-btn">Start Game</button>
+            <button id="show-leaderboard-btn" class="menu-btn">Leaderboard</button>
+            <button id="show-credits-btn" class="menu-btn">Credits</button>
+        </div>
+        <div class="volume-control">
+            <label for="menu-volume-slider">Music volume</label>
+            <input type="range" id="menu-volume-slider" class="volume-slider" min="0" max="100" value="50">
+        </div>
+    </div>
+
+    <!-- Game Scene -->
+    <div id="game-scene" class="scene">
+        <div class="game-container">
+            <!-- Left panel: Hold piece and controls -->
+            <div class="side-panel left-panel">
+                <div class="panel-title">HOLD</div>
+                <canvas id="hold-canvas" width="120" height="120"></canvas>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">COMBO:</span>
+                        <span id="combo-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">LEVEL:</span>
+                        <span id="level-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span id="tspin-indicator"></span>
+                    </div>
+                </div>
+                
+                <!-- Controls instruction -->
+                <div class="controls-info">
+                    <h3>Controls:</h3>
+                    <p>← → / A D : Move</p>
+                    <p>↓ / S : Soft Drop</p>
+                    <p>Space : Hard Drop</p>
+                    <p>↑ / W / X : Rotate ⟳</p>
+                    <p>Z : Rotate ⟲</p>
+                    <p>C : Hold Piece</p>
+                    <p>ESC : Menu</p>
+                </div>
+            </div>
+
+            <!-- Center: Game field -->
+            <div class="game-field-container">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+                <div id="game-over-overlay" class="overlay hidden">
+                    <div class="overlay-content">
+                        <h2>GAME OVER</h2>
+                        <p>Your Score: <span id="final-score">0</span></p>
+                        <input type="text" id="player-name" placeholder="Enter Name" maxlength="20">
+                        <button id="save-score-btn" class="menu-btn">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right panel: Next piece and score -->
+            <div class="side-panel right-panel">
+                <div class="panel-title">NEXT</div>
+                <canvas id="next-canvas" width="120" height="120"></canvas>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">SCORE:</span>
+                        <span id="score-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">LINES:</span>
+                        <span id="lines-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="volume-control">
+            <label for="game-volume-slider">Music volume</label>
+            <input type="range" id="game-volume-slider" class="volume-slider" min="0" max="100" value="50">
+        </div>
+    </div>
+
+    <!-- Leaderboard Scene -->
+    <div id="leaderboard-scene" class="scene">
+        <div class="leaderboard-container">
+            <h1>LEADERBOARD</h1>
+            <table id="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+            <button id="clear-scores-btn" class="menu-btn">Clear All Scores</button>
+            <button id="back-to-menu-btn" class="menu-btn">Back to Menu</button>
+        </div>
+        <div class="volume-control">
+            <label for="leaderboard-volume-slider">Music volume</label>
+            <input type="range" id="leaderboard-volume-slider" class="volume-slider" min="0" max="100" value="50">
+        </div>
+    </div>
+
+    <!-- Credits Scene -->
+    <div id="credits-scene" class="scene">
+        <div class="credits-container">
+            <h1>CREDITS</h1>
+            <div class="credits-content">
+                <p>This game was made with QuadCode AI IDE.</p>
+                <br>
+                <p><strong>Music used:</strong></p>
+                <p>Main menu: Ultra Lag by Alex-Productions | <a href="https://onsound.eu/" target="_blank">https://onsound.eu/</a> | CC3</p>
+                <p>Game music: Racing Sport Gaming | RACING by Alex-Productions | <a href="https://onsound.eu/" target="_blank">https://onsound.eu/</a> | CC3</p>
+                <p>The FontStruction “Tetris”
+                <a href="https://fontstruct.com/fontstructions/show/2608988" target="_blank">https://fontstruct.com/fontstructions/show/2608988</a> by “JeycoMonge” is licensed under a CC3</p>
+                <br>
+                <p>Creative Commons CC BY 3.0</p>
+                <p><a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">https://creativecommons.org/licenses/by/3.0/</a></p>
+            </div>
+            <button id="back-to-menu-from-credits-btn" class="menu-btn">Back to Menu</button>
+        </div>
+        <div class="volume-control">
+            <label for="credits-volume-slider">Music volume</label>
+            <input type="range" id="credits-volume-slider" class="volume-slider" min="0" max="100" value="50">
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="menu-music" loop>
+        <source src="music/MainMenu.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="game-music" loop>
+        <source src="music/Tetris.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
